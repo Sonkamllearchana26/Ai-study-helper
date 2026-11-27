@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Study Helper</title>
+</head>
+<body>
+<h1>AI Study Helper</h1>
+<p>Type a topic and get simple notes!</p>
+<input type="text" id="topic" placeholder="Ex: Photosynthesis">
+<button onclick="showNotes()">Get Notes</button>
+<p id="result"></p>
+
+<script>
+function showNotes(){
+let t = document.getElementById("topic").value;
+document.getElementById("result").innerText = "Simple Notes for " + t + ": This topic is easy if you learn in small parts. Read once, write once, revise once. You can do it!";
+}
+</script>
+</body>
