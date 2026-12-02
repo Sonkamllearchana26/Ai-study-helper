@@ -3,52 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Study Helper</title>
+<title>AI Study Helper - OU B.Com Finance Sem 5</title>
 <style>
-body{font-family:Arial; background:#f0f2ff; margin:0; padding:15px; text-align:center;}
-h1{color:#4a00e0;}
-.card{background:white; padding:20px; border-radius:15px; max-width:600px; margin:auto; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
-input, textarea{width:95%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #ccc;}
-button{background:#4a00e0; color:white; border:none; padding:12px 20px; border-radius:10px; font-size:16px; cursor:pointer; margin:5px;}
-.video-box{background:white; padding:20px; border-radius:15px; max-width:600px; margin:20px auto; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
-iframe{width:100%; height:350px; border:none; border-radius:10px;}
-.note{background:#f8f7ff; padding:10px; border-radius:10px; margin:10px 0; text-align:left;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f7ff;padding:12px;padding-bottom:40px}
+.header{background:linear-gradient(135deg,#6a11cb,#2575fc);color:white;padding:22px;border-radius:18px;text-align:center}
+.header h1{font-size:24px}
+.header p{opacity:.9;margin-top:6px;font-size:14px}
+.header button{background:white;color:#333;border:none;padding:9px 14px;border-radius:20px;margin:8px 4px 0;font-weight:bold;cursor:pointer}
+.exam,.card,.video-box{background:white;border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.exam p{padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+.exam p span{float:right;background:#eef2ff;padding:3px 10px;border-radius:20px;font-size:12px}
+.card h3{font-size:17px}
+.card p{font-size:13px;color:#666;margin:6px 0 12px}
+.tags span{display:inline-block;background:#eef2ff;padding:6px 10px;border-radius:20px;font-size:12px;margin:2px}
+.btns button{border:none;padding:9px 12px;border-radius:20px;margin:3px;cursor:pointer;font-size:13px;font-weight:bold}
+.blue{background:#4a6cf7;color:white}.green{background:#e6f7ee;color:#0a7a42}.orange{background:#fff1e6;color:#d96b00}.purple{background:#f1eaff;color:#6a11cb}.pink{background:#ffeef5;color:#d63384}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:14px}
+.addbtn{background:#6a11cb;color:white;border:none;padding:12px;width:100%;border-radius:10px;font-size:16px;cursor:pointer;font-weight:bold}
+.video-box{text-align:center}
+.video-box iframe{width:100%;height:360px;border:none;border-radius:12px}
+.note{background:#f8f7ff;padding:12px;border-radius:10px;margin:8px 0;text-align:left}
+.content{background:#f8f7ff;padding:12px;border-radius:10px;margin-top:10px;display:none;text-align:left;font-size:14px;line-height:1.6;white-space:pre-line}
+.search{position:sticky;top:10px;z-index:10}
 </style>
 </head>
 <body>
+<div class="header">
 <h1>✨ AI Study Helper ✨</h1>
-<p>Upload notes & study smart!</p>
-<div class="card">
-<h3>📝 Add Your Notes</h3>
-<input id="title" placeholder="Note Title">
-<textarea id="text" placeholder="Write your notes here..."></textarea>
-<button onclick="addNote()">Save Note</button>
-<button onclick="document.getElementById('file').click()">📁 Upload Notes</button>
-<input type="file" id="file" hidden onchange="uploadFile(event)">
-<div id="notes"></div>
+<p>Your AI-powered notes, summaries & exam prep companion</p>
+<p>OU • B.Com (Finance) • Sem 5</p>
+<button onclick="document.getElementById('add').scrollIntoView({behavior:'smooth'})">📁 Upload Notes</button>
+<button onclick="aiSummary()">✨ AI Summary</button>
+<button onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})">📹 Watch Video</button>
 </div>
-<div class="video-box">
+<input class="search" id="search" placeholder="🔍 Search topics... Blockchain, Demand, Budgeting..." onkeyup="searchTopic()">
+<div class="exam">
+<h3>📅 Upcoming Exams</h3>
+<p>Dec 9, 2025 • English <span>0 days left</span></p>
+<p>Dec 11, 2025 • 2nd Language - Telugu <span>2 days left</span></p>
+<p>Dec 15, 2025 • Financial Management <span>6 days left</span></p>
+<p>Dec 17, 2025 • Business Analytics <span>8 days left</span></p>
+<p>Dec 19, 2025 • Cost Accounting <span>10 days left</span></p>
+<p>Dec 23, 2025 • E-Commerce <span>14 days left</span></p>
+<p>Dec 26, 2025 • Principles of Management <span>17 days left</span></p>
+</div>
+<div class="card" id="add">
+<h3>📝 Add Your Notes</h3>
+<p>Save your notes, formulas, and important points for quick revision.</p>
+<div class="tags"><span onclick="aiSummary()">✨ AI Summary</span> <span onclick="aiQuiz()">❓ AI Quiz</span> <span onclick="aiExam()">🎯 AI Exam Answers</span></div>
+<input id="title" placeholder="Note Title - Eg: Blockchain Notes">
+<textarea id="text" rows="4" placeholder="Write your notes here..."></textarea>
+<select id="subj"><option>Blockchain</option><option>Financial Management</option><option>Business Analytics</option><option>Cost Accounting</option><option>E-Commerce</option><option>Management</option><option>English</option></select>
+<button class="addbtn" onclick="addNote()">Save Note</button>
+<div id="notes"></div>
+<div id="aiBox" class="content"></div>
+</div>
+<div class="card topic">
+<h3>⛓️ Blockchain Technology - Unit 1</h3>
+<p>Blockchain • Bitcoin • Ethereum • Smart Contracts • Cryptography • Nodes • Consensus</p>
+<div class="btns">
+<button class="blue" onclick="show(this,'FULL NOTES:\n\n1. Blockchain ante Distributed Ledger. Prathi block lo data, hash, previous hash untundhi.\n2. Bitcoin - First cryptocurrency, Satoshi Nakamoto 2008.\n3. Ethereum - Smart Contracts kosam.\n4. Cryptography - Data ni secure cheyyadaniki.\n5. Consensus - Proof of Work, Proof of Stake.')">📖 Full Notes</button>
+<button class="green" onclick="show(this,'IMPORTANT Q&A:\n\nQ1. Blockchain ante enti? - Distributed, Decentralized ledger.\nQ2. Bitcoin evaru create chesaru? - Satoshi Nakamoto.\nQ3. Smart Contract ante enti? - Auto-execute ayye contract.\nQ4. Hash ante enti? - Fixed length unique code.')">⭐ Important Q&A</button>
+<button class="orange" onclick="show(this,'SHORT NOTES:\nBlockchain = Chain of Blocks\nBitcoin = Digital Money\nEthereum = Smart Contract Platform\nHash = Digital Fingerprint')">📝 Short Notes</button>
+<button class="purple" onclick="show(this,'EXAM ANSWERS:\n\nQ: Explain Blockchain with example.\nAns: Blockchain is a decentralized digital ledger... Example: Bitcoin transaction...')">📘 Exam Answers</button>
+<button class="pink" onclick="aiQuiz()">❓ AI Quiz</button>
+</div><div class="content"></div>
+</div>
+<div class="card topic">
+<h3>💰 Demand, Supply & Equilibrium - Unit 1</h3>
+<p>Demand • Supply • Market Equilibrium • Elasticity • Consumer Behaviour</p>
+<div class="btns">
+<button class="blue" onclick="show(this,'FULL NOTES:\n\nDemand Law: Price perigite Demand thagguthundhi.\nSupply Law: Price perigite Supply periguthundhi.\nEquilibrium: Demand = Supply ayye point.\nElasticity: Price change ki Demand entha sensitive oo cheppedhi.')">📖 Full Notes</button>
+<button class="green" onclick="show(this,'IMPORTANT Q&A:\n\nQ1. Law of Demand? Q2. Equilibrium ante? Q3. Elasticity types?')">⭐ Important Q&A</button>
+<button class="orange" onclick="show(this,'SHORT NOTES:\nDemand ↓ Price ↑\nSupply ↑ Price ↑\nEquilibrium = Demand = Supply')">📝 Short Notes</button>
+<button class="purple" onclick="show(this,'EXAM ANSWER: Demand ante... Supply ante... Graph tho explain cheyyali.')">📘 Exam Answers</button>
+<button class="pink" onclick="aiQuiz()">❓ AI Quiz</button>
+</div><div class="content"></div>
+</div>
+<div class="card topic">
+<h3>📊 Budgeting & Variance Analysis - Unit 1</h3>
+<p>Budget • Variance Analysis • Standard Costing • Cost Control • Financial Planning</p>
+<div class="btns">
+<button class="blue" onclick="show(this,'FULL NOTES:\n\nBudget ante future kosam plan chesina estimate.\nVariance = Actual - Standard.\nFavourable Variance = Profit ekkuva.\nUnfavourable = Loss / Cost ekkuva.\nStandard Costing = Mundu fix chesina cost.')">📖 Full Notes</button>
+<button class="green" onclick="show(this,'IMPORTANT Q&A:\n\nQ1. Budget ante? Q2. Variance types? Q3. Standard Costing?')">⭐ Important Q&A</button>
+<button class="orange" onclick="show(this,'SHORT NOTES:\nBudget = Plan\nVariance = Difference\nFavourable = Good\nUnfavourable = Bad')">📝 Short Notes</button>
+<button class="purple" onclick="show(this,'EXAM ANSWER: Budgeting process ni steps tho rayali...')">📘 Exam Answers</button>
+<button class="pink" onclick="aiQuiz()">❓ AI Quiz</button>
+</div><div class="content"></div>
+</div>
+<div class="card topic">
+<h3>💹 Financial Management - Unit 1</h3>
+<p>Finance • Capital Budgeting • Working Capital • Cost of Capital • Dividend</p>
+<div class="btns">
+<button class="blue" onclick="show(this,'FULL NOTES:\nFinancial Management ante funds ni plan, organize, control cheyyadam. Capital Budgeting, Working Capital Management important.')">📖 Full Notes</button>
+<button class="green" onclick="show(this,'IMPORTANT Q&A:\nQ1. Financial Management objectives? Q2. Working Capital?')">⭐ Important Q&A</button>
+<button class="orange" onclick="show(this,'SHORT NOTES:\nFinance = Money Management')">📝 Short Notes</button>
+<button class="purple" onclick="show(this,'EXAM ANSWER: Financial Management functions...')">📘 Exam Answers</button>
+<button class="pink" onclick="aiQuiz()">❓ AI Quiz</button>
+</div><div class="content"></div>
+</div>
+<div class="card topic">
+<h3>📈 Business Analytics - Unit 1</h3>
+<p>Data • Analytics • Excel • Decision Making • Statistics</p>
+<div class="btns">
+<button class="blue" onclick="show(this,'FULL NOTES:\nBusiness Analytics ante data ni use chesi decisions teeskovadam. Descriptive, Predictive, Prescriptive Analytics.')">📖 Full Notes</button>
+<button class="green" onclick="show(this,'IMPORTANT Q&A:\nQ1. Analytics types? Q2. Data vs Information?')">⭐ Important Q&A</button>
+<button class="orange" onclick="show(this,'SHORT NOTES:\nAnalytics = Data + Decision')">📝 Short Notes</button>
+<button class="purple" onclick="show(this,'EXAM ANSWER: Business Analytics process...')">📘 Exam Answers</button>
+<button class="pink" onclick="aiQuiz()">❓ AI Quiz</button>
+</div><div class="content"></div>
+</div>
+<div class="card topic">
+<h3>🛒 E-Commerce - Unit 1</h3>
+<p>E-Commerce • B2B • B2C • Online Payment • Digital Marketing</p>
+<div class="btns">
+<button class="blue" onclick="show(this,'FULL NOTES:\nE-Commerce ante internet dwara buying/selling. B2B, B2C, C2C, C2B types. Payment Gateway, UPI, Cards.')">📖 Full Notes</button>
+<button class="green" onclick="show(this,'IMPORTANT Q&A:\nQ1. E-Commerce types? Q2. Advantages?')">⭐ Important Q&A</button>
+<button class="orange" onclick="show(this,'SHORT NOTES:\nB2B = Business to Business\nB2C = Business to Customer')">📝 Short Notes</button>
+<button class="purple" onclick="show(this,'EXAM ANSWER: E-Commerce advantages/disadvantages...')">📘 Exam Answers</button>
+<button class="pink" onclick="aiQuiz()">❓ AI Quiz</button>
+</div><div class="content"></div>
+</div>
+<div class="video-box" id="video">
 <h2>📹 Watch Video</h2>
+<p style="font-size:13px;color:#666;margin:8px 0">Nee study video ikkada chudu</p>
 <iframe src="https://drive.google.com/file/d/1L0Id_1FgRX_Fhmy2oskytsHP5vCg_Wzt/preview" allow="autoplay"></iframe>
+<p style="margin-top:10px;font-size:13px">Video kanipinchakapothe <a href="https://drive.google.com/file/d/1L0Id_1FgRX_Fhmy2oskytsHP5vCg_Wzt/view" target="_blank">Ikkada Click Cheyyi</a></p>
 </div>
 <script>
+function show(btn,txt){
+let box=btn.closest('.card').querySelector('.content');
+box.style.display='block'; box.innerText=txt;
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
 function addNote(){
 let t=document.getElementById('title').value;
 let x=document.getElementById('text').value;
-if(!t||!x){alert('Please fill both!'); return;}
-let d=document.createElement('div');
-d.className='note';
-d.innerHTML='<b>'+t+'</b><br>'+x;
+if(!t||!x){alert('Please fill both!');return;}
+let d=document.createElement('div');d.className='note';
+d.innerHTML='<b>'+t+'</b><br>'+x+'<br><button onclick="this.parentElement.remove()">🗑️ Delete</button>';
 document.getElementById('notes').appendChild(d);
-document.getElementById('title').value='';
-document.getElementById('text').value='';
+document.getElementById('title').value='';document.getElementById('text').value='';
 }
-function uploadFile(e){
-let f=e.target.files[0];
-let d=document.createElement('div');
-d.className='note';
-d.innerHTML='📄 Uploaded: <b>'+f.name+'</b>';
-document.getElementById('notes').appendChild(d);
+function aiSummary(){
+let b=document.getElementById('aiBox');b.style.display='block';
+b.innerText='✨ AI SUMMARY:\n\nEe topic lo main points:\n1. Definition gurtupettuko\n2. Example tho rayi\n3. Diagram / Table veyyi\n4. Conclusion rayi\n\nExam lo ila raste full marks vasthayi!';
+}
+function aiQuiz(){
+alert('❓ AI QUIZ:\n\nQ1. Blockchain ante enti?\nA) Chain B) Ledger C) Both\n\nCorrect: C) Both\n\nQ2. Demand perigite Price?\nA) Thagguthundhi B) Peruguthundhi\n\nCorrect: B');
+}
+function aiExam(){
+let b=document.getElementById('aiBox');b.style.display='block';
+b.innerText='🎯 AI EXAM ANSWERS:\n\nIntroduction rayi -> Definition -> Explanation with Example -> Diagram -> Conclusion.\nIla raste 10 marks question ki full marks!';
+}
+function searchTopic(){
+let v=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.topic').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(v)?'block':'none';
+});
 }
 </script>
 </body>
