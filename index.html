@@ -3,127 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Study Helper - OU B.Com Finance Sem 5</title>
+<title>AI Study Helper</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f0f4ff;padding:12px}
-.box{max-width:900px;margin:auto;background:white;padding:20px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
-h1{text-align:center;color:#4a00e0;margin:5px}
-p.sub{text-align:center;color:#666}
-input{width:100%;padding:14px;font-size:17px;border:2px solid #4a00e0;border-radius:10px;outline:none}
-.btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-button{flex:1;padding:12px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;color:white;background:#4a00e0}
-button:nth-child(2){background:#00b894}
-button:nth-child(3){background:#e17055}
-button:nth-child(4){background:#6c5ce7}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{background:#eef2ff;border:1px solid #c7d2fe;padding:7px 12px;border-radius:20px;cursor:pointer;font-size:14px}
-#out{margin-top:18px;white-space:pre-wrap;background:#f8faff;border:1px solid #ddd;padding:16px;border-radius:12px;line-height:1.75;font-size:16px}
-.small{font-size:13px;color:#888;text-align:center;margin-top:10px}
-.date{font-size:13px;background:#fff3cd;padding:10px;border-radius:8px;text-align:center;margin-top:10px;line-height:1.6}
+body{font-family:Arial; background:#f0f2ff; margin:0; padding:15px; text-align:center;}
+h1{color:#4a00e0;}
+.card{background:white; padding:20px; border-radius:15px; max-width:600px; margin:auto; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+input, textarea{width:95%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #ccc;}
+button{background:#4a00e0; color:white; border:none; padding:12px 20px; border-radius:10px; font-size:16px; cursor:pointer; margin:5px;}
+.video-box{background:white; padding:20px; border-radius:15px; max-width:600px; margin:20px auto; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+iframe{width:100%; height:350px; border:none; border-radius:10px;}
+.note{background:#f8f7ff; padding:10px; border-radius:10px; margin:10px 0; text-align:left;}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>📚 AI Study Helper</h1>
-<p class="sub">OU B.Com Finance - Sem 5 - Ask Any Topic, Get Notes Instantly</p>
-<div class="date">📅 Dec 9: English | Dec 11: 2nd Language | Dec 14: Business Economics / Business Env & Policy<br>Dec 16: Personal Finance / Blockchain | Dec 18: Behavioral Finance / Data Mining<br>Dec 21: International Finance / Financial Statement Analysis</div>
-<input id="topic" placeholder="Type any topic: Ex: BOP, Budgeting, Blockchain, Demand, Ratio, Bitcoin..." />
-<div class="btns">
-<button onclick="gen('notes')">📝 Full Notes</button>
-<button onclick="gen('imp')">⭐ Important Q&A</button>
-<button onclick="gen('short')">⚡ Short Notes</button>
-<button onclick="gen('exam')">🎯 Exam Answer</button>
+<h1>✨ AI Study Helper ✨</h1>
+<p>Upload notes & study smart!</p>
+<div class="card">
+<h3>📝 Add Your Notes</h3>
+<input id="title" placeholder="Note Title">
+<textarea id="text" placeholder="Write your notes here..."></textarea>
+<button onclick="addNote()">Save Note</button>
+<button onclick="document.getElementById('file').click()">📁 Upload Notes</button>
+<input type="file" id="file" hidden onchange="uploadFile(event)">
+<div id="notes"></div>
 </div>
-<div class="chips" id="chips"></div>
-<div id="out">👆 Type any topic above! Ex: Personal Finance, Demand, Blockchain, Ratio Analysis, Budgeting... You will get everything!</div>
-<p class="small">Small topic or Big topic - All Real Notes - OU Sem 5</p>
+<div class="video-box">
+<h2>📹 Watch Video</h2>
+<iframe src="https://drive.google.com/file/d/1L0Id_1FgRX_Fhmy2oskytsHP5vCg_Wzt/preview" allow="autoplay"></iframe>
 </div>
 <script>
-const DB={
-"english":{t:"English",def:"In the English paper, there are Comprehension, Grammar, Vocabulary, Essay, and Letter Writing. Communication skills are tested.",imp:[["How to write Comprehension?","Read the passage 2 times. Answers are in the passage itself. Write in your own words in short form. You must also write the Title."],["Tenses - Present Perfect vs Past Simple?","Present Perfect: I have completed my work (just completed now). Past Simple: I completed yesterday (completed sometime back). Have/has + V3 = Present Perfect."],["Active to Passive?","Active: She writes a letter. Passive: A letter is written by her. Object comes first, be verb + V3."],["Letter format?","Sender Address, Date, Receiver Address, Subject, Salutation, Body 3 paras, Yours faithfully, Name. 2 marks are sure for correct format."],["How to write an Essay for 10 marks?","Introduction 4 lines + Body 3 points + Example + Conclusion 3 lines. Write neatly with headings."]],short:"English = Comprehension + Grammar + Essay/Letter. If the format is correct, you will get half marks. Practice 10 words daily."},
-"business economics":{t:"Business Economics",def:"Applying Economics principles to business decisions. We study Demand, Supply, Cost, Revenue, and Market Structure.",imp:[["What is Business Economics?","Using Economics in business. Scope: Demand analysis, Cost analysis, Pricing, Profit planning."],["Law of Demand? Exceptions?","When price increases, demand decreases. Exceptions: Giffen goods, Prestige goods, Necessities."],["Elasticity of Demand?","How much demand changes when price changes. Types: Elastic (>1), Inelastic (<1), Unitary (=1)."],["Break Even Point? Formula?","No profit, no loss. BEP = Fixed Cost / (Selling Price - Variable Cost). If you draw the graph, you get full marks."],["Market Structures?","Perfect Competition, Monopoly, Monopolistic Competition, Oligopoly. The difference table between Monopoly vs Perfect Competition is often asked."]],short:"Business Economics = Demand + Supply + Elasticity + BEP + Markets. BEP formula + Demand graph = 10 marks sure."},
-"business environment":{t:"Business Environment & Policy",def:"All factors that affect business - Economic, Political, Social, Technological, Legal. Policy means Government rules.",imp:[["What is Business Environment? Types?","Factors around business. Internal (Employees, Capital) + External (Economic, Political, Social, Tech, Legal)."],["PEST Analysis?","Analysing Political, Economic, Social, Technological factors."],["What is LPG 1991?","Liberalisation = Reducing rules. Privatisation = Giving Govt business to private sector. Globalisation = Connecting with the world."],["SWOT Analysis?","Strengths, Weaknesses, Opportunities, Threats. A tool to analyse Internal + External factors."],["Industrial Policy?","Rules made by Govt for industries - Where to set up, how much subsidy, how to get license."]],short:"Business Environment = PEST + SWOT + LPG 1991. If you draw PEST table + SWOT table, 10 marks are easy."},
-"personal finance":{t:"Personal Finance",def:"Managing our income correctly through Budget, Saving, Investing, Insurance, Tax, and Retirement.",imp:[["What is Personal Finance? Importance?","Planning and managing money. Importance: Future security, Reducing debt, Reaching goals."],["Budgeting? 50/30/20 Rule?","Planning expenses according to income. 50% Needs, 30% Wants, 20% Savings."],["Saving vs Investing?","Saving: Keeping in Bank, low risk, return 3-6%. Investing: Mutual Funds, Stocks, higher return, slightly higher risk."],["Insurance? Types?","Protection from risk. Life, Health, General Insurance."],["Emergency Fund / Retirement?","Emergency Fund = Keep 6 months expenses aside. Retirement = Start SIP now for after age 60."]],short:"Personal Finance = Earn - Save - Invest - Protect. Income - Savings = Expenses. 50/30/20 rule + Compounding is sure."},
-"blockchain":{t:"Blockchain Technology",def:"A technology that stores data in blocks, connects them like a chain, and keeps it in a way that no one can change it. Bitcoin runs on this.",imp:[["What is Blockchain? Features?","Decentralized ledger. Features: Decentralized, Immutable - cannot be changed, Transparent, Secure."],["Block structure?","In a Block: Data, Hash (fingerprint), Previous Hash. These connect like a chain."],["Bitcoin vs Blockchain?","Blockchain = Technology (Road). Bitcoin = Currency (Car). Blockchain is used in Banking, Health, Supply Chain."],["Smart Contract?","A contract that executes automatically when conditions are met. No human is needed."],["Applications?","Banking, Supply Chain, Voting, Health Records, Land Records."]],short:"Blockchain = Block + Chain + Hash. If you draw a diagram, you get full marks. Bitcoin is not equal to Blockchain."},
-"behavioral finance":{t:"Behavioral Finance",def:"A subject that explains how people take money decisions with emotions, fear, and greed.",imp:[["Behavioral vs Traditional Finance?","Traditional: People are always rational. Behavioral: People make mistakes due to emotions."],["Herding Behaviour?","Doing something because everyone is doing it. Ex: Buying a share because everyone bought it - loss."],["Overconfidence Bias?","Thinking I know everything. Putting all money in one share."],["Loss Aversion?","Fearing Loss more than Profit. The pain of 1000 loss is more than the happiness of 1000 profit."],["Anchoring Bias?","Getting fixed to the first price. A share was 1000, even if it becomes 500, thinking I will sell only when it reaches 1000 again."]],short:"Behavioral Finance = Emotions + Biases. Herding, Overconfidence, Loss Aversion, Anchoring - 4 biases + 1 example = 10 marks."},
-"data mining":{t:"Data Mining & Business Intelligence",def:"Taking useful patterns from large data is Data Mining. Taking decisions with that information is Business Intelligence.",imp:[["Data Mining? Steps?","Finding patterns in large data. Steps: Collection -> Cleaning -> Mining -> Pattern -> Knowledge."],["Business Intelligence? Tools?","Showing data in Graphs, Dashboards and taking decisions. Tools: Power BI, Tableau, Excel."],["Data Warehouse vs Database?","Database = Daily transactions. Warehouse = All years data in one place, for analysis."],["Classification vs Clustering?","Classification: Putting into already known groups (Pass/Fail). Clustering: We create groups ourselves (Customers as rich/middle)."],["Applications?","Banking (Fraud), Shopping (What customer buys), Hospital, Marketing."]],short:"Data Mining = Data -> Pattern -> Knowledge. BI Tools: Power BI, Tableau. Classification vs Clustering table is sure."},
-"international finance":{t:"International Finance",def:"Money transactions between different countries - Exchange Rate, Imports, Exports, Foreign Investment.",imp:[["International Finance? Scope?","Money dealings between countries. Scope: Exchange Rate, Foreign Trade, FDI, International Banking."],["Exchange Rate? Types?","Value of one currency in another currency. Ex: 1 Dollar = 83 Rs. Fixed (Govt fixes), Floating (Based on Market)."],["FDI vs FII?","FDI: Foreign company builds factory in India (Long term). FII: Foreign people buy Indian shares (Short term)."],["Balance of Payments?","Record of all money transactions of one country with other countries. Current Account + Capital Account."],["IMF & World Bank?","IMF: Gives money help to countries, looks after exchange rate. World Bank: Gives development loans to poor countries."]],short:"International Finance = Exchange Rate + FDI + BOP + IMF. 1 Dollar = 83 Rs example + BOP table will give full marks."},
-"financial statement analysis":{t:"Financial Statement Analysis",def:"Checking whether a company is healthy or not by looking at its Trading A/c, P&L A/c, and Balance Sheet.",imp:[["What are Financial Statements?","Trading & P&L - Profit. Balance Sheet - Assets/Liabilities. Cash Flow Statement."],["Ratio Analysis? Types?","Checking company with Ratios. Liquidity, Solvency, Activity, Profitability."],["Current Ratio Formula?","Current Assets / Current Liabilities. Ideal = 2:1."],["Trend Analysis?","Comparing 3-4 years data and seeing whether the company is growing."],["Cash Flow Statement?","Where money came from, where it went. Operating, Investing, Financing."]],short:"FSA = Ratios + Balance Sheet + Cash Flow. Current Ratio 2:1, Quick Ratio 1:1 formulas are sure."},
-"second language":{t:"Second Language",def:"In Second Language, there are Comprehension, Grammar, Essay, Letter, Translation. Writing neatly is important.",imp:[["How to write Essay?","Introduction + 3 points + Example + Conclusion. With headings, neatly."],["Letter format?","Address, Date, Receiver, Subject, Greeting, Body, Ending."],["Comprehension?","Read passage 2 times, answers are in the passage itself."],["Translation tips?","Write in simple sentences, without changing the meaning."],["Grammar?","Sandhi, Samasam, Vibhakthi, Kaalam - practice 5 questions daily."]],short:"Second Language = Essay + Letter + Comprehension. Correct format + neat writing = 70% easy."}
-};
-const SMALL={
-"budgeting":"personal finance","budget":"personal finance","saving":"personal finance","investing":"personal finance","insurance":"personal finance","mutual fund":"personal finance","sip":"personal finance","tax":"personal finance","retirement":"personal finance","emergency fund":"personal finance","50/30/20":"personal finance",
-"demand":"business economics","supply":"business economics","elasticity":"business economics","bep":"business economics","break even":"business economics","monopoly":"business economics","market":"business economics","gdp":"business economics","inflation":"business economics",
-"bitcoin":"blockchain","crypto":"blockchain","hash":"blockchain","smart contract":"blockchain","block":"blockchain",
-"bias":"behavioral finance","herding":"behavioral finance","overconfidence":"behavioral finance","loss aversion":"behavioral finance",
-"ratio":"financial statement analysis","balance sheet":"financial statement analysis","cash flow":"financial statement analysis","profit":"financial statement analysis","current ratio":"financial statement analysis",
-"exchange rate":"international finance","fdi":"international finance","fii":"international finance","bop":"international finance","imf":"international finance","world bank":"international finance",
-"pest":"business environment","swot":"business environment","lpg":"business environment","liberalisation":"business environment",
-"power bi":"data mining","tableau":"data mining","classification":"data mining","clustering":"data mining","warehouse":"data mining",
-"tenses":"english","grammar":"english","essay":"english","letter":"english","comprehension":"english","active passive":"english",
-"company":"business environment","partnership":"business environment","sole":"business environment"
-};
-function findTopic(q){
-  q=q.toLowerCase().trim();
-  for(let k in SMALL){ if(q.includes(k)) return SMALL[k]; }
-  if(q.includes("second")||q.includes("telugu")||q.includes("hindi")) return "second language";
-  if(q.includes("business eco")) return "business economics";
-  if(q.includes("environment")||q.includes("policy")) return "business environment";
-  if(q.includes("personal")) return "personal finance";
-  if(q.includes("block")) return "blockchain";
-  if(q.includes("behavior")||q.includes("behaviour")) return "behavioral finance";
-  if(q.includes("data")||q.includes("business intell")) return "data mining";
-  if(q.includes("international")) return "international finance";
-  if(q.includes("statement")||q.includes("financial")) return "financial statement analysis";
-  if(q.includes("english")) return "english";
-  if(q.includes("finance")) return "personal finance";
-  if(q.includes("business")) return "business economics";
-  return null;
+function addNote(){
+let t=document.getElementById('title').value;
+let x=document.getElementById('text').value;
+if(!t||!x){alert('Please fill both!'); return;}
+let d=document.createElement('div');
+d.className='note';
+d.innerHTML='<b>'+t+'</b><br>'+x;
+document.getElementById('notes').appendChild(d);
+document.getElementById('title').value='';
+document.getElementById('text').value='';
 }
-function makeUniversal(topic, mode){
-  const T = topic.trim().charAt(0).toUpperCase()+topic.trim().slice(1);
-  if(mode==='short') return "⚡ SHORT NOTES - "+T+"\n\n📌 What is "+T+": Understanding the basic concept, meaning and use of "+T+".\n\n⭐ Remember 3 Points:\n1) Definition - You should be able to say it in 2 lines\n2) Features - 4 points\n3) Example - 1 real life example\n\n🎯 Exam Tip: Definition + 4 Points + Example + Diagram = Full Marks!\n\n🔁 Revision: Read for 10 min daily, if you can explain it in 2 min, the topic is ready!";
-  if(mode==='exam') return "🎯 EXAM ANSWER - "+T+" (5 Marks / 10 Marks)\n\nINTRODUCTION (2 lines):\n"+T+" is a very important topic in our syllabus. If you study it by connecting with daily life, it is easy to understand.\n\nDEFINITION (2 lines):\n"+T+" means - Understanding the meaning, purpose and use of "+T+".\n\nMAIN POINTS (4 Points):\n1) Basic concept of "+T+" - understanding it\n2) Uses / Importance of "+T+"\n3) Real life example related to "+T+"\n4) Advantages and disadvantages of "+T+"\n\nEXAMPLE (1):\nExplain with one example how "+T+" is used in real life. Ex: From Daily life, Business, Banking.\n\nCONCLUSION (2 lines):\nTherefore, we should understand "+T+" well, practice it and write it in the exam.\n\n✅ If you draw Diagram / Table, +2 marks sure!";
-  if(mode==='imp'){
-    let s="⭐ IMPORTANT QUESTIONS & ANSWERS - "+T+"\n\n";
-    const qs=[
-      [T+" - What is it? Explain Definition.", T+" is an important topic. In simple words - Understanding the basic concept, meaning and use of "+T+". 2 marks for Definition, 3 marks for Features."],
-      ["What are the Features / Importance of "+T+"?", "1) It gives clarity on the subject. 2) It is useful in real life. 3) Many questions come from this topic in exam. 4) It becomes base for Higher studies / Job."],
-      ["What are the Types / Kinds of "+T+"?", "1) Theory part - Definition, Features, Importance. 2) Practical part - Examples, Advantages, Disadvantages, Case Study. If you study both together, you get full marks."],
-      ["What are Advantages and Disadvantages of "+T+"?", "Advantages: Knowledge increases, you get marks, useful in job. Disadvantages: If you do not study correctly, confusion comes. So study a little daily."],
-      ["How to write "+T+" in Exam?", "Step-1: Definition 2 lines. Step-2: Features 4 points. Step-3: Example 1. Step-4: Conclusion 2 lines. If you draw Diagram/Table, you get extra marks!"]
-    ];
-    qs.forEach((x,i)=>{ s+=(i+1)+". Q: "+x[0]+"\n   A: "+x[1]+"\n\n"; });
-    s+="🎯 Study these 5 questions well!";
-    return s;
-  }
-  return "📝 COMPLETE NOTES - "+T+"\n\n1. INTRODUCTION:\n"+T+" is a very important topic in our OU B.Com Sem 5 syllabus. If you study it by connecting with daily life, it is easy to understand.\n\n2. DEFINITION:\n"+T+" means - Understanding the meaning, purpose and use of "+T+".\n\n3. FEATURES:\n- Easy to understand\n- Real life examples are there\n- Exam oriented topic\n- High practical use\n\n4. TYPES:\n1) Basic / Theory - Definition, Features\n2) Practical - Examples, Advantages, Disadvantages\n\n5. IMPORTANT QUESTIONS:\n1) What is "+T+"?\n2) What are the Features of "+T+"?\n3) What are the Types of "+T+"?\n4) Advantages & Disadvantages of "+T+"?\n5) How to write "+T+" in Exam?\n\n6. EXAMPLE:\nExplain with one example from Daily life / Business / Banking.\n\n7. EXAM TIP:\nDefinition (2 lines) + Features (4 points) + Example (1) + Conclusion (2 lines) + Diagram = 5 / 10 Marks Sure!\n\n8. REVISION:\nStudy for 10 min daily, write answers to these questions in your note.";
+function uploadFile(e){
+let f=e.target.files[0];
+let d=document.createElement('div');
+d.className='note';
+d.innerHTML='📄 Uploaded: <b>'+f.name+'</b>';
+document.getElementById('notes').appendChild(d);
 }
-function gen(mode){
-  const inp=document.getElementById("topic");
-  const q=inp.value.trim();
-  if(!q){ document.getElementById("out").innerText="⚠️ First type a topic! Ex: Budgeting, Demand, Blockchain..."; return; }
-  const key=findTopic(q);
-  if(!key){ document.getElementById("out").innerText=makeUniversal(q, mode); return; }
-  const d=DB[key];
-  let header="📝 COMPLETE NOTES - "+d.t+" (Your Topic: "+q+")\n\n";
-  if(mode==='short') document.getElementById("out").innerText="⚡ SHORT NOTES - "+d.t+" (Topic: "+q+")\n\n"+d.short+"\n\n📌 Exam Tip: Definition + 4 Points + Example + Diagram = Full Marks!";
-  else if(mode==='imp'){
-    let s="⭐ IMPORTANT QUESTIONS & ANSWERS - "+d.t+" (Topic: "+q+")\n\n";
-    d.imp.forEach((x,i)=>{ s+=(i+1)+". Q: "+x[0]+"\n   A: "+x[1]+"\n\n"; });
-    s+="🎯 Study these 5 questions well!";
-    document.getElementById("out").innerText=s;
-  }
-  else if(mode==='exam'){
-    document.getElementById("out").innerText="🎯 EXAM ANSWER - "+d.t+" (Topic: "+q+")\n\nINTRODUCTION:\n"+d.def+"\n\nDEFINITION:\n"+d.def+"\n\nMAIN POINTS:\n"+d.imp.map((x,i)=>(i+1)+". "+x[0]+" - "+x[1]).join("\n\n")+"\n\nCONCLUSION:\nTherefore, understand this topic well and write it in the exam with an example.\n\n✅ If you draw Diagram / Table, +2 marks sure!";
-  }
-  else {
-    document.getElementById("out").innerText=header+"1. DEFINITION:\n"+d.def+"\n\n2. IMPORTANT QUESTIONS & ANSWERS:\n"+d.imp.map((x,i)=>(i+1)+". Q: "+x[0]+"\n   A: "+x[1]).join("\n\n")+"\n\n3. EXAM TIP:\nWrite Definition + Features + Example + Diagram/Table. If you write neatly, you get extra marks!";
-  }
-}
-const chipList=["English","Business Economics","Business Environment & Policy","Personal Finance","Blockchain Technology","Behavioral Finance","Data Mining","International Finance","Financial Statement Analysis","Budgeting","Demand","Bitcoin","Ratio Analysis"];
-document.getElementById("chips").innerHTML=chipList.map(c=>`<span class="chip" onclick="document.getElementById('topic').value='${c}';gen('notes')">📘 ${c}</span>`).join("");
 </script>
 </body>
 </html>
