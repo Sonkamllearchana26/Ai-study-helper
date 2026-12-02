@@ -2,18 +2,57 @@
 <html>
 <head>
 <title>AI Study Helper</title>
+<style>
+body { font-family: Arial; padding: 20px; font-size: 20px; }
+input { font-size: 20px; padding: 8px; }
+button { font-size: 20px; padding: 8px 15px; }
+#result { font-size: 22px; line-height: 1.8; margin-top: 20px; white-space: pre-line; }
+</style>
 </head>
 <body>
 <h1>AI Study Helper</h1>
 <p>Type a topic and get simple notes!</p>
-<input type="text" id="topic" placeholder="Ex: Photosynthesis">
-<button onclick="showNotes()">Get Notes</button>
-<p id="result"></p>
+<input type="text" id="topic" placeholder="Ex: BOP, BOP problem">
+<button onclick="getNotes()">Get Notes</button>
+<div id="result"></div>
 
 <script>
-function showNotes(){
-let t = document.getElementById("topic").value;
-document.getElementById("result").innerText = "Simple Notes for " + t + ": This topic is easy if you learn in small parts. Read once, write once, revise once. You can do it!";
+function getNotes(){
+  let t = document.getElementById("topic").value.toLowerCase();
+  let out = document.getElementById("result");
+  let notes = "";
+
+  if(t.includes("bop") || t.includes("balance") || t.includes("payment")){
+    notes = "BALANCE OF PAYMENT - BOP\n\n" +
+    "QUESTION 1: What is BOP?\n" +
+    "ANSWER: BOP ante oka country ki vere countries ki madhya jarigina anni money transactions list.\n\n" +
+    "QUESTION 2: BOP Problem:\n" +
+    "Current Credit 1000, Current Debit 1300, Capital Credit 1100, Capital Debit 950. BOP entha?\n" +
+    "ANSWER:\n" +
+    "Current Balance = 1000 - 1300 = -300 Deficit\n" +
+    "Capital Balance = 1100 - 950 = +150 Surplus\n" +
+    "Total Receipts = 2100\n" +
+    "Total Payments = 2150\n" +
+    "BOP Deficit = 50\n" +
+    "Accommodating = 50 tho cover chestham.\n\n" +
+    "QUESTION 3: Debit ante enti? Credit ante enti?\n" +
+    "ANSWER: Debit = Dabbulu bayataki povadam. Credit = Dabbulu lopala ravadam.";
+  }
+  else if(t.includes("forward") || t.includes("exchange")){
+    notes = "FORWARD RATE QUESTION:\n\n" +
+    "QUESTION: Spot 82, Forward 83.20, 3 months. Premium entha?\n" +
+    "ANSWER: (83.20-82)/82 x 12/3 x 100 = 5.85% Premium";
+  }
+  else if(t.includes("hedging")){
+    notes = "HEDGING QUESTION:\n\n" +
+    "QUESTION: Importer 3 months tarvatha $10,000 pay cheyyali. Forward 83. Entha pay cheyyali?\n" +
+    "ANSWER: 10,000 x 83 = Rs. 8,30,000";
+  }
+  else {
+    notes = "Simple Notes for " + t + " : Ee topic ni small parts ga chaduvu. Read once, write once, revise once. You can do it!";
+  }
+  out.innerText = notes;
 }
 </script>
 </body>
+</html>
