@@ -5,8 +5,7 @@ A simple and smart website for students to get instant study notes.
 Type any topic and get Full Notes, Important Q&A, Short Notes, and Exam Answers in simple language.
 
 ### 🔗 Live Website
-https://sonkamilearchana-web.github.io/Ai-study-helper/
-
+https://github.com/Sonkamllearchana26/Ai-study-helper
 ### ✨ Features
 - Full Notes for any topic
 - Important Q&A
